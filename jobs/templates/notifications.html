@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+body{
+    background:#f1f5f9;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* Header */
+.notify-header{
+    background:linear-gradient(135deg,#0f172a,#1e293b,#2563eb);
+    color:#fff;
+    padding:32px;
+    border-radius:18px;
+    margin-bottom:28px;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+.notify-header h2{
+    margin:0;
+    font-size:32px;
+    font-weight:800;
+}
+
+/* Notification Card */
+.notify-card{
+    background:#fff;
+    border-radius:18px;
+    padding:22px;
+    margin-bottom:18px;
+    border:1px solid #e2e8f0;
+    box-shadow:0 8px 24px rgba(15,23,42,.05);
+    transition:.3s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.notify-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 34px rgba(15,23,42,.08);
+}
+
+.notify-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:6px;
+    height:100%;
+    background:linear-gradient(to bottom,#2563eb,#06b6d4);
+}
+
+/* Message */
+.notify-msg{
+    font-size:16px;
+    font-weight:600;
+    color:#0f172a;
+    margin-bottom:10px;
+    padding-left:10px;
+    line-height:1.6;
+}
+
+/* Time */
+.notify-time{
+    color:#64748b;
+    font-size:13px;
+    padding-left:10px;
+}
+
+/* Empty */
+.empty-box{
+    background:#fff;
+    padding:55px;
+    text-align:center;
+    border-radius:18px;
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+}
+
+.empty-box h4{
+    font-weight:800;
+    color:#0f172a;
+    margin-bottom:8px;
+}
+
+.empty-box p{
+    color:#64748b;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .notify-header h2{
+        font-size:26px;
+    }
+
+    .notify-card{
+        padding:18px;
+    }
+
+    .notify-msg{
+        font-size:15px;
+    }
+}
+</style>
+
+
+<div class="container mt-4">
+
+    <!-- Header -->
+    <div class="notify-header">
+        <h2>🔔 Notifications</h2>
+    </div>
+
+
+{% for note in notifications %}
+
+    <div class="notify-card">
+        <p class="notify-msg">{{ note.message }}</p>
+        <small class="notify-time">🕒 {{ note.created_at }}</small>
+    </div>
+
+{% empty %}
+
+    <div class="empty-box">
+        <h4>No Notifications</h4>
+        <p>You don’t have any new notifications right now.</p>
+    </div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

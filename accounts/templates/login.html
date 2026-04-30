@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#f8fafc;
+            padding:20px;
+        }
+
+        .login-box{
+            width:100%;
+            max-width:380px;
+            background:#ffffff;
+            padding:35px 30px;
+            border-radius:16px;
+            box-shadow:0 10px 35px rgba(0,0,0,0.08);
+            border:1px solid #e5e7eb;
+        }
+
+        .title{
+            text-align:center;
+            font-size:28px;
+            font-weight:700;
+            color:#111827;
+            margin-bottom:8px;
+        }
+
+        .subtitle{
+            text-align:center;
+            font-size:14px;
+            color:#6b7280;
+            margin-bottom:28px;
+        }
+
+        .input-group{
+            margin-bottom:16px;
+        }
+
+        .input-group label{
+            display:block;
+            font-size:14px;
+            font-weight:600;
+            color:#374151;
+            margin-bottom:7px;
+        }
+
+        .input-group input{
+            width:100%;
+            padding:13px 14px;
+            border:1px solid #d1d5db;
+            border-radius:10px;
+            font-size:14px;
+            outline:none;
+            transition:0.2s;
+        }
+
+        .input-group input:focus{
+            border-color:#2563eb;
+            box-shadow:0 0 0 3px rgba(37,99,235,0.08);
+        }
+
+        .forgot{
+            text-align:right;
+            margin-bottom:20px;
+        }
+
+        .forgot a{
+            text-decoration:none;
+            font-size:13px;
+            color:#2563eb;
+        }
+
+        .forgot a:hover{
+            text-decoration:underline;
+        }
+
+        button{
+            width:100%;
+            padding:13px;
+            border:none;
+            border-radius:10px;
+            background:#2563eb;
+            color:#fff;
+            font-size:15px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.2s;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        .error{
+            color:#dc2626;
+            font-size:13px;
+            text-align:center;
+            margin-top:14px;
+        }
+
+        .link{
+            text-align:center;
+            margin-top:22px;
+            font-size:14px;
+            color:#6b7280;
+        }
+
+        .link a{
+            color:#2563eb;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .link a:hover{
+            text-decoration:underline;
+        }
+
+        @media(max-width:480px){
+            .login-box{
+                padding:28px 22px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="title">Welcome Back</div>
+    <div class="subtitle">Login to your account</div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Enter username" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+        </div>
+
+        
+
+        <button type="submit">Login</button>
+    </form>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <div class="link">
+        Don't have an account?
+        <a href="/accounts/register/">Create Account</a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+body{
+    background:#f1f5f9;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* Header */
+.page-header{
+    background:linear-gradient(135deg,#0f172a,#1e293b,#2563eb);
+    padding:32px;
+    border-radius:18px;
+    color:#fff;
+    margin-bottom:28px;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+.page-header h2{
+    margin:0;
+    font-size:32px;
+    font-weight:800;
+}
+
+/* Card */
+.app-card{
+    background:#fff;
+    border-radius:18px;
+    padding:24px;
+    margin-bottom:18px;
+    border:1px solid #e2e8f0;
+    box-shadow:0 8px 24px rgba(15,23,42,.05);
+    transition:.3s ease;
+}
+
+.app-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 34px rgba(15,23,42,.08);
+}
+
+/* Top Layout */
+.card-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+/* Job Title */
+.job-title{
+    font-size:22px;
+    font-weight:800;
+    color:#0f172a;
+    margin:0 0 8px 0;
+}
+
+/* Small Text */
+.job-meta{
+    color:#64748b;
+    font-size:14px;
+    margin:0;
+}
+
+/* Status Badge */
+.status-badge{
+    padding:9px 16px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:.3px;
+}
+
+.pending{
+    background:#fff7d6;
+    color:#a16207;
+}
+
+.accepted{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.rejected{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+/* Empty */
+.empty-box{
+    background:#fff;
+    padding:55px;
+    text-align:center;
+    border-radius:18px;
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+}
+
+.empty-box h4{
+    font-weight:800;
+    color:#0f172a;
+}
+
+.empty-box p{
+    color:#64748b;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .page-header h2{
+        font-size:26px;
+    }
+
+    .job-title{
+        font-size:20px;
+    }
+
+    .card-row{
+        align-items:flex-start;
+    }
+}
+</style>
+
+
+<div class="container mt-4">
+
+    <!-- Header -->
+    <div class="page-header">
+        <h2>All Applications</h2>
+    </div>
+
+
+{% for app in applications %}
+
+<div class="app-card">
+
+    <div class="card-row">
+
+        <div>
+            <p class="job-title">{{ app.job.title }}</p>
+            <p class="job-meta">Candidate Application Status</p>
+        </div>
+
+        <div>
+            {% if app.status == "pending" %}
+                <span class="status-badge pending">🟡 Pending</span>
+
+            {% elif app.status == "accepted" %}
+                <span class="status-badge accepted">🟢 Accepted</span>
+
+            {% else %}
+                <span class="status-badge rejected">🔴 Rejected</span>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="empty-box">
+    <h4>No Applications Found</h4>
+    <p>Applications will appear here once candidates apply.</p>
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

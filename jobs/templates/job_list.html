@@ -1,0 +1,377 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="jobs-page">
+
+    <!-- HERO SEARCH BAR -->
+    <section class="hero-search">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-box">
+            <span class="hero-badge">Trusted by Top Companies</span>
+
+            <h1>Find Your Dream Job</h1>
+            <p>Search thousands of verified jobs and apply instantly.</p>
+
+            <form method="GET" class="search-form">
+                <input type="text" name="q" placeholder="Job title, company, skills..." />
+                <button type="submit">Search</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-layout">
+
+        <!-- JOB LIST -->
+        <section class="job-list">
+
+            {% for job in jobs %}
+            <div class="job-card">
+
+                <div class="job-left">
+
+                    <div class="top-tags">
+                        <span class="featured">Featured</span>
+                        <span class="posted">Posted Recently</span>
+                    </div>
+
+                    <h2>{{ job.title }}</h2>
+                    <p class="company">{{ job.company }}</p>
+
+                    <div class="tags">
+                        <span>{{ job.job_type }}</span>
+                        <span>₹{{ job.salary }}</span>
+                    </div>
+
+                    <p class="desc">
+                        {{ job.description|truncatechars:140 }}
+                    </p>
+
+                    <small>Premium Verified Listing</small>
+
+                </div>
+
+                <div class="job-right">
+                    <a href="{% url 'apply_job' job.id %}" class="apply-btn">
+                        Apply Now
+                    </a>
+                </div>
+
+            </div>
+
+            {% empty %}
+            <div class="empty-box">
+                <h3>No Jobs Found</h3>
+                <p>Try another keyword.</p>
+            </div>
+            {% endfor %}
+
+        </section>
+
+    </div>
+
+</div>
+
+<style>
+
+/* GLOBAL */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f8fafc;
+    font-family:'Segoe UI',sans-serif;
+    color:#0f172a;
+}
+
+/* HERO */
+.hero-search{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,#020617,#0f172a,#1d4ed8,#2563eb);
+    padding:75px 20px 85px;
+}
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:
+    radial-gradient(circle at top right,rgba(255,255,255,.14),transparent 30%),
+    radial-gradient(circle at bottom left,rgba(255,255,255,.10),transparent 30%);
+}
+
+.hero-box{
+    position:relative;
+    z-index:2;
+    max-width:980px;
+    margin:auto;
+    text-align:center;
+    color:#fff;
+}
+
+.hero-badge{
+    display:inline-block;
+    padding:8px 16px;
+    border-radius:40px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.18);
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.hero-box h1{
+    font-size:52px;
+    font-weight:900;
+    margin-bottom:12px;
+    letter-spacing:-1px;
+}
+
+.hero-box p{
+    font-size:18px;
+    opacity:.92;
+    margin-bottom:28px;
+}
+
+/* SEARCH */
+.search-form{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.search-form input{
+    width:65%;
+    padding:17px 18px;
+    border:none;
+    border-radius:16px;
+    font-size:15px;
+    outline:none;
+    box-shadow:0 18px 35px rgba(0,0,0,.12);
+}
+
+.search-form button{
+    padding:17px 26px;
+    border:none;
+    border-radius:16px;
+    background:#ffffff;
+    color:#0f172a;
+    font-weight:800;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.search-form button:hover{
+    transform:translateY(-2px);
+}
+
+/* MAIN */
+.main-layout{
+    max-width:1250px;
+    margin:auto;
+    padding:45px 20px;
+}
+
+/* JOB LIST */
+.job-list{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+/* CARD */
+.job-card{
+    background:#ffffff;
+    padding:28px;
+    border-radius:24px;
+    border:1px solid #e2e8f0;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:24px;
+    transition:.3s ease;
+    position:relative;
+    box-shadow:0 14px 35px rgba(15,23,42,.05);
+}
+
+.job-card::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:4px;
+    background:linear-gradient(90deg,#2563eb,#06b6d4,#4f46e5);
+    border-radius:24px 24px 0 0;
+    opacity:0;
+    transition:.3s;
+}
+
+.job-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 22px 45px rgba(15,23,42,.08);
+}
+
+.job-card:hover::after{
+    opacity:1;
+}
+
+/* LEFT */
+.job-left{
+    flex:1;
+}
+
+/* TOP TAGS */
+.top-tags{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+}
+
+.featured,
+.posted{
+    padding:6px 12px;
+    border-radius:40px;
+    font-size:12px;
+    font-weight:800;
+}
+
+.featured{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+.posted{
+    background:#ecfeff;
+    color:#0f766e;
+}
+
+/* TITLE */
+.job-left h2{
+    font-size:28px;
+    font-weight:900;
+    color:#0f172a;
+    margin-bottom:8px;
+}
+
+/* COMPANY */
+.company{
+    font-size:15px;
+    color:#2563eb;
+    font-weight:800;
+    margin-bottom:14px;
+}
+
+/* TAGS */
+.tags{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+}
+
+.tags span{
+    background:#f8fafc;
+    color:#334155;
+    padding:8px 14px;
+    border-radius:40px;
+    font-size:13px;
+    font-weight:700;
+    border:1px solid #e2e8f0;
+}
+
+/* DESC */
+.desc{
+    font-size:14px;
+    color:#64748b;
+    line-height:1.8;
+    margin-bottom:12px;
+    max-width:760px;
+}
+
+/* FOOTER */
+.job-left small{
+    font-size:13px;
+    color:#94a3b8;
+    font-weight:700;
+}
+
+/* RIGHT */
+.job-right{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* BUTTON */
+.apply-btn{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8,#1e3a8a);
+    color:white;
+    padding:15px 28px;
+    border-radius:16px;
+    font-size:14px;
+    font-weight:900;
+    text-decoration:none;
+    transition:.3s;
+    box-shadow:0 16px 28px rgba(37,99,235,.22);
+}
+
+.apply-btn:hover{
+    transform:translateY(-2px) scale(1.02);
+}
+
+/* EMPTY */
+.empty-box{
+    background:#fff;
+    padding:60px;
+    text-align:center;
+    border-radius:24px;
+    border:1px solid #e2e8f0;
+    box-shadow:0 12px 28px rgba(0,0,0,.04);
+}
+
+.empty-box h3{
+    font-size:28px;
+    font-weight:900;
+    margin-bottom:10px;
+}
+
+.empty-box p{
+    color:#64748b;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+.hero-box h1{
+    font-size:38px;
+}
+
+.search-form input{
+    width:100%;
+}
+
+.job-card{
+    flex-direction:column;
+}
+
+.job-right{
+    width:100%;
+}
+
+.apply-btn{
+    width:100%;
+    text-align:center;
+}
+
+}
+
+</style>
+
+{% endblock %}

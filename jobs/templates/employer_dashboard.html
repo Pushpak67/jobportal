@@ -1,0 +1,24 @@
+{% for app in applications %}
+
+<div class="card">
+
+    <h4>{{ app.name }}</h4>
+    <p>{{ app.email }} | {{ app.phone }}</p>
+
+    <p><b>Job:</b> {{ app.job.title }}</p>
+
+    <p>
+        Status:
+        <b class="{{ app.status }}">{{ app.status }}</b>
+    </p>
+
+    <a href="{{ app.resume.url }}">Download Resume</a>
+
+    <br><br>
+
+    <a href="/accept/{{ app.id }}/" class="accept">Accept</a>
+    <a href="/reject/{{ app.id }}/" class="reject">Reject</a>
+
+</div>
+
+{% endfor %}

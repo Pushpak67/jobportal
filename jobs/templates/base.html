@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Portal</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: 'Segoe UI', sans-serif;
+            background:#f5f7fb;
+        }
+
+        /* NAVBAR */
+        nav{
+            background: rgba(15,23,42,0.9);
+            backdrop-filter: blur(10px);
+            padding: 12px 30px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:sticky;
+            top:0;
+            z-index:1000;
+            box-shadow:0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        /* LOGO */
+        .logo{
+            color:white;
+            font-size:20px;
+            font-weight:700;
+            letter-spacing:0.5px;
+        }
+
+        /* LINKS */
+        .nav-links{
+            display:flex;
+            gap:25px;
+        }
+
+        .nav-links a{
+            color:#e2e8f0;
+            text-decoration:none;
+            font-size:14px;
+            font-weight:500;
+            position:relative;
+            transition:0.3s;
+        }
+
+        /* underline hover effect */
+        .nav-links a::after{
+            content:"";
+            position:absolute;
+            left:0;
+            bottom:-5px;
+            width:0%;
+            height:2px;
+            background:#6366f1;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+            color:white;
+        }
+
+        .nav-links a:hover::after{
+            width:100%;
+        }
+
+        /* ACTIVE STYLE (optional later) */
+        .nav-links a.active{
+            color:white;
+            font-weight:600;
+        }
+
+        /* MOBILE */
+        @media(max-width:768px){
+
+            nav{
+                flex-direction:column;
+                align-items:flex-start;
+                gap:10px;
+            }
+
+            .nav-links{
+                flex-wrap:wrap;
+                gap:15px;
+            }
+        }
+
+        /* CONTENT */
+        .container{
+            padding:20px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<nav>
+    <div class="logo">💼 JobPortal</div>
+
+    <div class="nav-links">
+        <a href="/jobs/">Jobs</a>
+        <a href="/jobs/dashboard/">Dashboard</a>
+        <a href="/jobs/applications/">Applications</a>
+        <a href="/jobs/notifications/">Notifications</a>
+    </div>
+</nav>
+
+<div class="container">
+{% block content %}
+{% endblock %}
+</div>
+
+</body>
+</html>

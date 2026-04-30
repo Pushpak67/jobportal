@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+body{
+    background:#f4f6f8;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Page Header */
+.portal-header{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    color:white;
+    padding:35px;
+    border-radius:18px;
+    margin-bottom:28px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.portal-header h2{
+    font-size:34px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.portal-header p{
+    margin:0;
+    opacity:.9;
+    font-size:15px;
+}
+
+/* Job Card */
+.job-card{
+    background:#fff;
+    border-radius:18px;
+    padding:28px;
+    margin-bottom:22px;
+    box-shadow:0 6px 22px rgba(0,0,0,.06);
+    border:1px solid #edf2f7;
+    transition:.3s;
+}
+
+.job-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 32px rgba(0,0,0,.08);
+}
+
+/* Top Row */
+.job-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.job-title{
+    font-size:25px;
+    font-weight:800;
+    color:#111827;
+    margin-bottom:10px;
+}
+
+.company{
+    color:#64748b;
+    font-size:15px;
+    margin-bottom:0;
+}
+
+/* Status Badge */
+.status-badge{
+    padding:8px 16px;
+    border-radius:40px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.pending{
+    background:#fff8db;
+    color:#b45309;
+}
+
+.accepted{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.rejected{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+/* Divider */
+.line{
+    height:1px;
+    background:#e5e7eb;
+    margin:22px 0;
+}
+
+/* Buttons */
+.actions{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.btn-job{
+    padding:11px 20px;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:700;
+    text-decoration:none;
+    transition:.3s;
+    border:none;
+}
+
+.btn-job:hover{
+    transform:translateY(-2px);
+}
+
+.btn-accept{
+    background:#16a34a;
+    color:#fff;
+}
+
+.btn-reject{
+    background:#dc2626;
+    color:#fff;
+}
+
+.btn-resume{
+    background:#eff6ff;
+    color:#2563eb;
+    border:1px solid #bfdbfe;
+}
+
+.btn-resume:hover{
+    background:#2563eb;
+    color:#fff;
+}
+
+/* Empty */
+.empty-box{
+    background:#fff;
+    padding:55px;
+    text-align:center;
+    border-radius:18px;
+    box-shadow:0 6px 20px rgba(0,0,0,.05);
+}
+
+.empty-box h4{
+    font-weight:800;
+    color:#111827;
+}
+
+.empty-box p{
+    color:#64748b;
+    margin-top:10px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    .portal-header h2{
+        font-size:28px;
+    }
+
+    .job-title{
+        font-size:22px;
+    }
+
+    .btn-job{
+        width:100%;
+        text-align:center;
+    }
+}
+</style>
+
+
+<div class="container mt-4">
+
+    <!-- Header -->
+    <div class="portal-header">
+        <h2>📄 My Applications</h2>
+        <p>Track, review and manage all candidate job applications.</p>
+    </div>
+
+
+    {% for app in applications %}
+
+    <div class="job-card">
+
+        <div class="job-top">
+
+            <div>
+                <h4 class="job-title">{{ app.job.title }}</h4>
+                <p class="company">🏢 {{ app.job.company }}</p>
+            </div>
+
+            <div>
+                {% if app.status == "pending" %}
+                    <span class="status-badge pending">Pending Review</span>
+
+                {% elif app.status == "accepted" %}
+                    <span class="status-badge accepted">Accepted</span>
+
+                {% elif app.status == "rejected" %}
+                    <span class="status-badge rejected">Rejected</span>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <div class="line"></div>
+
+        <!-- Buttons -->
+        <div class="actions">
+
+            {% if app.status == "pending" %}
+
+            <a href="{% url 'update_status' app.id 'accepted' %}"
+               class="btn-job btn-accept"
+               onclick="return confirm('Accept this application?')">
+               ✅ Accept
+            </a>
+
+            <a href="{% url 'update_status' app.id 'rejected' %}"
+               class="btn-job btn-reject"
+               onclick="return confirm('Reject this application?')">
+               ❌ Reject
+            </a>
+
+            {% endif %}
+
+            <a href="{{ app.resume.url }}"
+               target="_blank"
+               class="btn-job btn-resume">
+               📄 View Resume
+            </a>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-box">
+        <h4>No Applications Yet</h4>
+        <p>Candidate applications will appear here once users apply.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
